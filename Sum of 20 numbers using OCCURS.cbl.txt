@@ -1,0 +1,16 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. SumNumbers.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 NUMS.
+          05 NUM-ARRAY OCCURS 20 TIMES PIC 9(5).
+       01 SUM        PIC 9(7) VALUE 0.
+       01 I          PIC 99 VALUE 1.
+       PROCEDURE DIVISION.
+           PERFORM VARYING I FROM 1 BY 1 UNTIL I > 20
+               DISPLAY "Enter number " I ": "
+               ACCEPT NUM-ARRAY(I)
+               ADD NUM-ARRAY(I) TO SUM
+           END-PERFORM
+           DISPLAY "Sum of 20 numbers: " SUM
+           STOP RUN.

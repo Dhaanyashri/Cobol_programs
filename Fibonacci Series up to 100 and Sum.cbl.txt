@@ -1,0 +1,24 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. Fibonacci.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A     PIC 9(3) VALUE 0.
+       01 B     PIC 9(3) VALUE 1.
+       01 C     PIC 9(3).
+       01 SUM   PIC 9(5) VALUE 1.
+       PROCEDURE DIVISION.
+           DISPLAY "Fibonacci Series up to 100:"
+           DISPLAY A
+           DISPLAY B
+           PERFORM UNTIL B > 100
+               COMPUTE C = A + B
+               IF C > 100
+                   EXIT PERFORM
+               END-IF
+               DISPLAY C
+               ADD C TO SUM
+               MOVE B TO A
+               MOVE C TO B
+           END-PERFORM
+           DISPLAY "Sum of Fibonacci numbers: " SUM
+           STOP RUN.

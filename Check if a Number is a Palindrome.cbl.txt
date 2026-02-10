@@ -1,0 +1,23 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. Palindrome.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 NUM       PIC 9(5).
+       01 REV       PIC 9(5) VALUE 0.
+       01 TEMP      PIC 9(5).
+       01 DIGIT     PIC 9.
+       PROCEDURE DIVISION.
+           DISPLAY "Enter a number: "
+           ACCEPT NUM
+           MOVE NUM TO TEMP
+           PERFORM UNTIL TEMP = 0
+               COMPUTE DIGIT = TEMP MOD 10
+               COMPUTE REV = (REV * 10) + DIGIT
+               COMPUTE TEMP = TEMP / 10
+           END-PERFORM
+           IF NUM = REV
+               DISPLAY "Palindrome"
+           ELSE
+               DISPLAY "Not a Palindrome"
+           END-IF
+           STOP RUN.

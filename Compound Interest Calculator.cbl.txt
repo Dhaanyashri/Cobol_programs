@@ -1,0 +1,20 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. CompoundInterest.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 P       PIC 9(5)V99.
+       01 R       PIC 9(3)V99.
+       01 N       PIC 9(3).
+       01 CI      PIC 9(8)V99.
+       01 AMOUNT  PIC 9(8)V99.
+       PROCEDURE DIVISION.
+           DISPLAY "Enter Principal: "
+           ACCEPT P
+           DISPLAY "Enter Rate of Interest: "
+           ACCEPT R
+           DISPLAY "Enter Number of Years: "
+           ACCEPT N
+           COMPUTE AMOUNT = P * ( (1 + (R/100)) ** N )
+           COMPUTE CI = AMOUNT - P
+           DISPLAY "Compound Interest: " CI
+           STOP RUN.

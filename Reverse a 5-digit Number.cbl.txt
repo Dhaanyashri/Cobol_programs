@@ -1,0 +1,17 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. ReverseNumber.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 NUM       PIC 9(5).
+       01 REV       PIC 9(5) VALUE 0.
+       01 DIGIT     PIC 9.
+       PROCEDURE DIVISION.
+           DISPLAY "Enter 5-digit number: "
+           ACCEPT NUM
+           PERFORM VARYING NUM NOT = 0
+               COMPUTE DIGIT = NUM MOD 10
+               COMPUTE REV = (REV * 10) + DIGIT
+               COMPUTE NUM = NUM / 10
+           END-PERFORM
+           DISPLAY "Reversed number: " REV
+           STOP RUN.
